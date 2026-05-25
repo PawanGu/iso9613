@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iso9613"
+version = "0.1.0"
+description = "Outdoor sound propagation in Python following ISO 9613-1 and ISO 9613-2"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pawan Gu" }]
+keywords = [
+    "acoustics",
+    "noise",
+    "outdoor sound propagation",
+    "ISO 9613",
+    "environmental noise",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+examples = [
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+]
+dashboard = [
+    "streamlit>=1.30",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+]
+dev = [
+    "pytest>=7.4",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "streamlit>=1.30",
+]
+
+[tool.setuptools.packages.find]
+include = ["iso9613*"]
+exclude = ["tests*", "examples*", "docs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
